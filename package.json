@@ -1,0 +1,10 @@
+{
+  "name": "kairo-gear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kairo Gear storefront and live local Node.js backend",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

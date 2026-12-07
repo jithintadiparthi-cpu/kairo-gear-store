@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kairo Gear — Modern Audio &amp; Desk Essentials</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Kairo Gear Home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">Kairo Gear</span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper" role="search">
+        <label for="search-input" class="sr-only">Search products</label>
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search headphones, keyboards, accessories..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="clear-search-btn"
+          class="clear-search-btn"
+          aria-label="Clear search"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Header Action Buttons: Profile & Cart -->
+      <div class="header-actions">
+        <button
+          type="button"
+          id="profile-toggle-btn"
+          class="profile-btn"
+          aria-label="Open demo profile"
+          aria-haspopup="dialog"
+          aria-controls="profile-modal"
+        >
+          <svg
+            class="profile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="profile-btn-label">Profile</span>
+        </button>
+
+        <!-- Cart Trigger Button with Live Item Count Badge -->
+        <button
+          type="button"
+          id="cart-toggle-btn"
+          class="cart-btn"
+          aria-label="Open shopping cart"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+        >
+          <svg
+            class="cart-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-btn-label">Cart</span>
+          <span id="cart-count-badge" class="cart-badge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Minimal Hero / Intro Banner -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Curated Tech &amp; Workspace Gear</span>
+          <h1 class="hero-title">Precision tools for focused work &amp; sound.</h1>
+          <p class="hero-subtitle">
+            Clean acoustics, tactile desk hardware, and everyday essentials designed for modern setups.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Results Toolbar -->
+    <section class="catalog-section" aria-label="Product catalog">
+      <div class="container">
+        <div class="toolbar">
+          <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category">
+            <!-- Category buttons rendered by script.js -->
+          </div>
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+
+        <!-- Product Card Grid -->
+        <div id="product-grid" class="product-grid">
+          <!-- Product cards rendered by script.js -->
+        </div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">No matching gear found</p>
+          <p class="empty-state-text">
+            Try clearing your search query or switching back to all categories.
+          </p>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p class="footer-brand">&copy; 2026 Kairo Gear &bull; Educational &amp; Portfolio Prototype (DEVINTCO)</p>
+        <p class="footer-note">Demo storefront only &mdash; no real payments, billing, or shipping apply.</p>
+      </div>
+      <nav id="footer-legal-nav" class="footer-links" aria-label="Legal and transparency disclosures">
+        <button type="button" class="footer-link-btn" data-legal="privacy" aria-haspopup="dialog" aria-controls="legal-modal">
+          Privacy Policy
+        </button>
+        <button type="button" class="footer-link-btn" data-legal="terms" aria-haspopup="dialog" aria-controls="legal-modal">
+          Terms &amp; Conditions
+        </button>
+        <button type="button" class="footer-link-btn" data-legal="disclaimer" aria-haspopup="dialog" aria-controls="legal-modal">
+          Demo Disclaimer
+        </button>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop for Drawers & Modals -->
+  <div id="overlay-backdrop" class="backdrop" hidden></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title" class="drawer-title">Your Cart</h2>
+        <p id="cart-drawer-subtitle" class="drawer-subtitle">0 items</p>
+      </div>
+      <button
+        type="button"
+        id="close-cart-btn"
+        class="icon-close-btn"
+        aria-label="Close cart"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="drawer-body">
+      <!-- Cart line items or empty state rendered by script.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="summary-row summary-shipping">
+        <span>Shipping</span>
+        <span id="cart-shipping">Free</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button type="button" id="checkout-btn" class="btn btn-primary btn-full" disabled>
+        Proceed to Demo Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Details Modal -->
+  <div
+    id="product-modal"
+    class="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-name"
+    hidden
+  >
+    <button
+      type="button"
+      id="close-modal-btn"
+      class="icon-close-btn modal-close-btn"
+      aria-label="Close product details"
+    >
+      &times;
+    </button>
+    <div id="product-modal-content" class="modal-content">
+      <!-- Product details populated by script.js -->
+    </div>
+  </div>
+
+  <!-- Demo Checkout & Order Confirmation Modal -->
+  <div
+    id="checkout-modal"
+    class="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="close-checkout-btn"
+      class="icon-close-btn modal-close-btn"
+      aria-label="Close demo checkout"
+    >
+      &times;
+    </button>
+    <div id="checkout-modal-content" class="checkout-modal-content">
+      <!-- Checkout summary & form or order confirmation rendered by script.js -->
+    </div>
+  </div>
+
+  <!-- Legal & Transparency Modal -->
+  <div
+    id="legal-modal"
+    class="legal-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="close-legal-btn"
+      class="icon-close-btn modal-close-btn"
+      aria-label="Close legal disclosure"
+    >
+      &times;
+    </button>
+    <div id="legal-modal-content" class="legal-modal-content">
+      <!-- Legal disclosure populated by script.js -->
+    </div>
+  </div>
+
+  <!-- Demo Profile Modal -->
+  <div
+    id="profile-modal"
+    class="profile-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="close-profile-btn"
+      class="icon-close-btn modal-close-btn"
+      aria-label="Close demo profile"
+    >
+      &times;
+    </button>
+    <div id="profile-modal-content" class="profile-modal-content">
+      <!-- Demo profile details populated by script.js -->
+    </div>
+  </div>
+
+  <!-- Subtle Feedback Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
